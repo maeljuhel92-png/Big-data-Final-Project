@@ -1,0 +1,14 @@
+# Raw data is NOT versioned: see README "Dataset" for the download procedure
+*.csv
+*.zip
+# Local / secrets (never commit)
+.env
+*.env
+.polaris-credentials.env
+s3.env
+kaggle.json
+# Python / uv
+.venv/
+__pycache__/
+# Iceberg data files (only metadata is committed, as in the labs)
+warehouse/**/data/
