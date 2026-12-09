@@ -12,3 +12,8 @@ kaggle.json
 __pycache__/
 # Iceberg data files (only metadata is committed, as in the labs)
 warehouse/**/data/
+
+.bench/
+artifacts/
+spark-warehouse/
+*.parquet
