@@ -16,15 +16,16 @@ How often does the driver starting first win a Grand Prix, and how does that ass
 The default bucket is the current namespace (Milad uses `user-m-dankha-ece`). Under `s3://<bucket>/f1/`, Bronze uses `bronze/<table>.csv`, Silver uses `silver/<table>/data.parquet`, and Gold will use `gold/`.
 
 ## Reproduce Bronze and Silver
+Download the linked v24 ZIP, name it `f1-v24-milad.zip` and upload it into the cloned folder before running Bronze. Kaggle returned HTTP 404 from our pod.
 ```bash
 git clone -b milad/f1-bronze-silver https://github.com/maeljuhel92-png/Big-data-Final-Project.git
 cd Big-data-Final-Project
 export LAB_BUCKET_NAME="$KUBERNETES_NAMESPACE"
-python3 src/bronze.py
+python3 src/bronze.py --archive f1-v24-milad.zip
 spark-submit --master 'local[2]' src/silver.py
 python3 src/check_silver.py
 uv pip install --target .bench --python "$(command -v python3)" duckdb==2.0.1
 PYTHONPATH="$PWD/.bench:$PYTHONPATH" spark-submit --master 'local[2]' src/benchmark.py
 ```
 
-If Kaggle is unavailable from the pod, upload the v24 ZIP and pass `--archive /path/to/archive.zip` to Bronze. After interruption, rerun the failed step and downstream checks. Each run replaces the same seven object keys per layer. Refresh expired Onyxia credentials before retrying. Wait for the Silver check to pass before starting Gold. See [handover and evidence](PROGRESS.md).
+After interruption, rerun the failed step and downstream checks. Each run replaces the same seven object keys per layer. Refresh expired Onyxia credentials before retrying. Wait for the Silver check to pass before starting Gold. See [handover and evidence](PROGRESS.md).

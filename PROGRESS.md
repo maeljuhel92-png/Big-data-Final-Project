@@ -6,7 +6,7 @@ Milad owns ingestion, Silver, the Spark comparison and the corresponding evidenc
 
 - [x] Download and checksum Kaggle v24, profile the selected tables.
 - [x] Run Spark 4.1.1 and DuckDB against the complete snapshot locally.
-- [ ] Record the Onyxia run and add numbered screenshots.
+- [x] Record the Onyxia run and add numbered screenshots.
 - [ ] Build Gold, verify a result independently and add reproduction commands to README.
 - [ ] Finish the four-page report, reference evidence and check public Git history.
 
@@ -49,16 +49,21 @@ Join races, drivers, constructors and status to results by their IDs, then circu
 
 ## Performance measurements
 
-Local development run on Apple M1, Spark 4.1.1 local[2] and DuckDB 2.0.1 with two threads. These figures are local checks. Record the Onyxia measurements separately. The seven Parquet files totalled 769,043 bytes versus 2,475,621 raw bytes (69% smaller, with some schema changes).
+Onyxia, 9 December 2026, namespace `user-m-dankha-ece`. Spark 4.1.1 ran in local[2] mode inside the pod. DuckDB 2.0.1 used two threads. Silver took 80.14 s including transfers, startup and checks. Its seven files totalled 768,634 bytes, 69% smaller than Bronze, including schema changes. The benchmark overlapped Silver processing, so timings reflect shared CPU load.
 
 | results.csv scale | Rows | Bytes | Spark seconds | DuckDB seconds |
 |---|---:|---:|---:|---:|
-| 1× | 26,759 | 1,721,961 | 0.1671 | 0.0085 |
-| 10× | 267,590 | 17,218,053 | 0.2655 | 0.0413 |
-| 100× | 2,675,900 | 172,178,973 | 1.2488 | 0.3696 |
+| 1× | 26,759 | 1,721,961 | 1.3543 | 0.0607 |
+| 10× | 267,590 | 17,218,053 | 1.4642 | 0.2668 |
+| 100× | 2,675,900 | 172,178,973 | 4.6605 | 2.4055 |
 
 Both engines produced identical counts and lap totals by status. Each timing is the median of three warm queries excluding startup, input generation and S3. DuckDB was faster for this aggregation. Spark provides explicit schema enforcement and a transformation path that can later run on multiple workers. Repeated rows preserve the original distribution. The experiment measures scan and aggregation cost only. At 100× the full raw input would be about 248 MB. Reassess staging space, join memory and output file sizes before increasing parallelism.
 
 ## Evidence and submission
 
-Capture namespace, date and time together with each trace. Save numbered images in evidence/. Suggested sequence: 01 Bronze listing, 02 Spark validation and Silver listing, 03 DuckDB readback, 04 benchmark, 05 onward Gold and independent verification. Reference each image in the report. Include the repository URL, diagram, measured alternatives, quality counts, findings, limitations and scale discussion. Check at least ten genuine commits across several days with both authors represented.
+1. [Bronze upload and checksum verification](evidence/01_bronze.jpg)
+2. [Spark validation and seven Silver objects](evidence/02_silver.jpg)
+3. [DuckDB readback and join check](evidence/03_duckdb.jpg)
+4. [Spark and DuckDB benchmark](evidence/04_benchmark.jpg)
+
+Maël can start Gold from the verified Silver files or reproduce them in his own namespace. Add Gold and independent verification evidence from 05 onward. Reference the screenshots in the four-page report, include the repository link and check the ten-commit minimum across several days.
