@@ -1,21 +1,18 @@
-.bench/
-*.csv
-data/
-dbt_packages/
-*.env
+.DS_Store
 .env
-# Iceberg data files (only metadata is committed, as in the labs)
+*.env
 kaggle.json
-# Local / secrets (never commit)
-*.log
-logs/
-.polaris-credentials.env
-__pycache__/
-# Python / uv
-# Raw data is NOT versioned: see README "Dataset" for the download procedure
-s3.env
-target/
-.user.yml
 .venv/
-warehouse/**/data/
+.bench/
+__pycache__/
+data/
+*.csv
 *.zip
+*.parquet
+artifacts/
+spark-warehouse/
+target/
+logs/
+dbt_packages/
+.user.yml
+*.duckdb*
