@@ -7,7 +7,7 @@ Milad owns ingestion, Silver, the Spark comparison and the corresponding evidenc
 - [x] Download and checksum Kaggle v24, profile the selected tables.
 - [x] Run Spark 4.1.1 and DuckDB against the complete snapshot locally.
 - [x] Record the Onyxia run and add numbered screenshots.
-- [ ] Build Gold, verify a result independently and add reproduction commands to README.
+- [x] Build Gold, verify a result independently and add reproduction commands to README.
 - [ ] Finish the four-page report, reference evidence and check public Git history.
 
 ## Data flow and design
@@ -67,3 +67,6 @@ Both engines produced identical counts and lap totals by status. Each timing is 
 4. [Spark and DuckDB benchmark](evidence/04_benchmark.jpg)
 
 Maël can start Gold from the verified Silver files or reproduce them in his own namespace. Add Gold and independent verification evidence from 05 onward. Reference the screenshots in the four-page report, include the repository link and check the ten-commit minimum across several days.
+5. [Gold dbt run and S3 output](evidence/05_gold.png)
+6. [dbt tests](evidence/06_dbt_tests.png)
+7. [Independent verification for the 1990s](evidence/07_verification.png)

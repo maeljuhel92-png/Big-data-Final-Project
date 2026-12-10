@@ -29,3 +29,14 @@ PYTHONPATH="$PWD/.bench:$PYTHONPATH" spark-submit --master 'local[2]' src/benchm
 ```
 
 After interruption, rerun the failed step and downstream checks. Each run replaces the same seven object keys per layer. Refresh expired Onyxia credentials before retrying. Wait for the Silver check to pass before starting Gold. See [handover and evidence](PROGRESS.md).
+
+## Reproduce Gold
+```bash
+export LAB_BUCKET_NAME="$KUBERNETES_NAMESPACE"
+uv venv .venv --python "$(command -v python3)" && source .venv/bin/activate
+uv pip install dbt-duckdb
+cd dbt_gold && dbt run --profiles-dir . && dbt test --profiles-dir . && cd ..
+python3 src/bronze.py --archive f1-v24-milad.zip --local data
+python3 src/verify_gold.py data/bronze 1990
+```
+Gold is written to `s3://<bucket>/f1/gold/`.
