@@ -1,19 +1,9 @@
-# Raw data is NOT versioned: see README "Dataset" for the download procedure
-*.csv
 *.zip
-# Local / secrets (never commit)
-.env
-*.env
-.polaris-credentials.env
-s3.env
-kaggle.json
-# Python / uv
+data/
 .venv/
-__pycache__/
-# Iceberg data files (only metadata is committed, as in the labs)
-warehouse/**/data/
-
 .bench/
-artifacts/
-spark-warehouse/
-*.parquet
+target/
+logs/
+dbt_packages/
+__pycache__/
+*.log
