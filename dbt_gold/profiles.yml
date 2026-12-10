@@ -1,0 +1,15 @@
+f1_gold:
+  target: onyxia
+  outputs:
+    onyxia:
+      type: duckdb
+      path: target/gold.duckdb
+      threads: 2
+      extensions: [httpfs, parquet]
+      settings:
+        s3_endpoint: "{{ env_var('AWS_S3_ENDPOINT') | replace('https://', '') }}"
+        s3_access_key_id: "{{ env_var('AWS_ACCESS_KEY_ID') }}"
+        s3_secret_access_key: "{{ env_var('AWS_SECRET_ACCESS_KEY') }}"
+        s3_session_token: "{{ env_var('AWS_SESSION_TOKEN', '') }}"
+        s3_url_style: path
+        s3_use_ssl: true

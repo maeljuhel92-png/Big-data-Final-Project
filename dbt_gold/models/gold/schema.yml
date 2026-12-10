@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: fct_pole_races
+    columns:
+      - name: raceId
+        tests: [not_null, unique]
+      - name: pole_won
+        tests:
+          - not_null
+          - accepted_values: {values: [0, 1]}
+  - name: gold_pole_by_decade
+    columns:
+      - name: decade
+        tests: [not_null, unique]
